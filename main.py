@@ -37,3 +37,16 @@ def compare(u_score, c_score):
         return "You win 😃"
     else:
         return "You lose 😤"
+
+
+def play_game():
+    print(logo)
+    user_cards = []
+    computer_cards = []
+    computer_score = -1
+    user_score = -1
+    is_game_over = False
+
+    for _ in range(2):
+        user_cards.append(deal_card())
+        computer_cards.append(deal_card())
