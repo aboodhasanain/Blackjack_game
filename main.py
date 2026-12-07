@@ -76,3 +76,8 @@ def Blackjack_game():
                 if adding_card() == "n":
                     break
     return play_choice
+
+
+while True:
+    if Blackjack_game() == 'n':
+        break
