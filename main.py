@@ -34,3 +34,14 @@ def Blackjack_game():
         if 11 in computer_list and total >= 22:
             total = total - 10
         return total
+
+    # Game choice Sec:
+    play_choice = input("Do you want to play a game of Blackjack? Type 'y' or 'n': ")
+    if play_choice == "y":
+        print(art.logo)
+        player_list = random.sample(cards, k=2)
+        print(f"\tyour cards: {player_list}, current score: {player_score()}")
+        computer_list = random.sample(cards, k=2)
+        print(f"\tComputer's first card: {computer_list[0]}")
+    else:
+        print("")
