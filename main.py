@@ -9,10 +9,14 @@ def Blackjack_game():
         total = 0
         for i in player_list:
             total = i + total
+        if 11 in player_list and total >= 22:
+            total = total - 10
         return total
 
     def comp_score():
         total = 0
         for i in computer_list:
             total = i + total
+        if 11 in computer_list and total >= 22:
+            total = total - 10
         return total
