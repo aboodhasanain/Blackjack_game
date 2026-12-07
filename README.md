@@ -17,8 +17,8 @@ A simple command-line Blackjack game written in Python. You play against the com
 
 - Play as many rounds as you like against the computer
 - Aces count as 11, or as 1 when 11 would put you over 21
-- A two-card 21 is a Blackjack and beats any other hand
-- The computer follows the dealer rule of drawing until it reaches at least 17
+- Getting 21 wins the round, and 21 with your first two cards is an instant Blackjack
+- When you stand, the computer draws one more card if its score is 16 or lower
 - No external libraries, only the Python standard library
 
 ## Requirements
@@ -38,11 +38,11 @@ python main.py
 ## How to Play
 
 1. Type `y` to start a game.
-2. You and the computer each get two cards. You can see your cards and the computer's first card.
-3. Type `y` to draw another card (hit), or `n` to keep your hand (stand).
-4. Once you stand, the computer draws cards until its score is 17 or higher.
+2. You and the computer each get two cards. You can see your cards and the computer's first card. If your first two cards make 21, you win straight away with a Blackjack.
+3. Type `y` to draw another card (hit), or `n` to keep your hand (stand). The round ends as soon as your score reaches 21 or more.
+4. Once you stand, the computer draws one more card if its score is 16 or lower.
 5. The final hands are shown and the winner is announced.
-6. Type `y` to play again, or anything else to quit.
+6. Type `y` to play again, or `n` to quit.
 
 ## Rules
 
@@ -52,24 +52,26 @@ python main.py
 | Jack, Queen, King | 10 |
 | Ace | 11, or 1 if 11 would make the hand go over 21 |
 
-- **Blackjack:** an Ace and a 10-value card as your first two cards. It beats every other hand.
+- **Blackjack:** an Ace and a 10-value card as your first two cards wins the round straight away.
+- **21:** reaching 21 by drawing more cards also wins the round.
 - **Bust:** going over 21 loses the round straight away.
 - **Draw:** if both scores are the same, the round is a draw.
 - Otherwise, the higher score wins.
-- Cards are drawn from an unlimited deck, so the same card can come up more than once.
+- Each hand starts with two different cards. Every card drawn after that is a random value from 2 to 11, so the same card can come up more than once.
 
 ## Example Game
 
 ```
-Your cards: [7, 2], current score: 9
-Computer's first card: 4
+	your cards: [3, 10], current score: 13
+	Computer's first card: 10
 Type 'y' to get another card, type 'n' to pass: y
-Your cards: [7, 2, 10], current score: 19
-Computer's first card: 4
+	Your cards: [3, 10, 6], current score: 19
+	Computer's first card: 10
 Type 'y' to get another card, type 'n' to pass: n
-Your final hand: [7, 2, 10], final score: 19
-Computer's final hand: [4, 7, 2, 2, 10], final score: 25
-Opponent went over. You win 😁
+	Your final hand: [3, 10, 6], final score: 19
+	Computer's final hand: [10, 2, 3], final score: 15
+You win.
+Do you want to play a game of Blackjack? Type 'y' or 'n': n
 ```
 
 ## Project Structure
