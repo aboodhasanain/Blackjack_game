@@ -59,6 +59,9 @@ def Blackjack_game():
                 print(f"\tComputer's final hand: {computer_list}, final score: {comp_score()}")
                 conditions()
         else:
+            if comp_score() <=16:
+                added_num2 = random.randint(2, 11)
+                computer_list.append(added_num2)
             print(f"\tYour final hand: {player_list}, final score: {player_score()}")
             print(f"\tComputer's final hand: {computer_list}, final score: {comp_score()}")
             conditions()
