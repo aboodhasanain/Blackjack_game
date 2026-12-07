@@ -45,3 +45,21 @@ def Blackjack_game():
         print(f"\tComputer's first card: {computer_list[0]}")
     else:
         print("")
+
+    #Adding card Selection:
+    def adding_card():
+        add_card = input("Type 'y' to get another card, type 'n' to pass: ")
+        if add_card == "y":
+            added_num = random.randint(2,11)
+            player_list.append(added_num)
+            print(f"\tYour cards: {player_list}, current score: {player_score()}")
+            print(f"\tComputer's first card: {computer_list[0]}")
+            if player_score() >= 21:
+                print(f"\tYour final hand: {player_list}, final score: {player_score()}")
+                print(f"\tComputer's final hand: {computer_list}, final score: {comp_score()}")
+                conditions()
+        else:
+            print(f"\tYour final hand: {player_list}, final score: {player_score()}")
+            print(f"\tComputer's final hand: {computer_list}, final score: {comp_score()}")
+            conditions()
+        return add_card
