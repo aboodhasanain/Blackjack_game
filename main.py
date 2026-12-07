@@ -66,3 +66,13 @@ def Blackjack_game():
             print(f"\tComputer's final hand: {computer_list}, final score: {comp_score()}")
             conditions()
         return add_card
+
+
+    if play_choice == 'y' and player_score() == 21:
+        print("You won with a Blackjack.")
+    else:
+        if play_choice == 'y':
+            while player_score() <= 21:
+                if adding_card() == "n":
+                    break
+    return play_choice
